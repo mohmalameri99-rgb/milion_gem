@@ -4,80 +4,175 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تحدّي المليون</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:14px;display:grid;place-items:center;font-family:Tahoma,Arial;color:#fff;background:radial-gradient(circle at 10% 10%,#873acb,transparent 35%),radial-gradient(circle at 90% 90%,#008db8,transparent 35%),linear-gradient(135deg,#080b2c,#17134e 55%,#062b4a)}
-.app{width:min(780px,100%);padding:22px;border-radius:25px;background:linear-gradient(145deg,#222d79f5,#101941f5);border:1px solid #8b8cff;box-shadow:0 20px 70px #000a}
-header{text-align:center}.logo{font-size:clamp(28px,6vw,43px);font-weight:900;color:#ffe45c;text-shadow:0 0 18px #ffb000}.sub{color:#d3dcff;margin:8px 0 16px}
-.stats{display:flex;gap:9px;margin:14px 0}.stat{flex:1;text-align:center;padding:10px;border-radius:13px;background:#151d55;border:1px solid #6278e9}.stat small{display:block;color:#c0ccff}.stat b{font-size:20px;color:#50efff}
-.timer-wrap{height:12px;background:#070d2c;border-radius:20px;overflow:hidden}.timer{height:100%;width:100%;background:linear-gradient(90deg,#32ed9c,#39e9ff,#ffe45c,#ff5ca8);transition:width 1s}
-.question{margin:18px 0 14px;padding:20px 15px;text-align:center;background:linear-gradient(120deg,#3045b4,#7435a5);border:1px solid #a18cff;border-radius:18px;font-size:clamp(19px,4vw,24px);line-height:1.7;min-height:110px;display:grid;place-items:center}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{font:inherit;text-align:right;color:#fff;background:linear-gradient(120deg,#174d91,#49318c);border:1px solid #69a5ff;border-radius:13px;padding:15px;cursor:pointer;min-height:58px}.answer:disabled{cursor:default}.answer.correct{background:#087456;border-color:#36e5a2}.answer.wrong{background:#8b2455;border-color:#ff58ad}
-.controls{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.btn{border:0;border-radius:13px;padding:12px 20px;font-weight:bold;font-size:16px;cursor:pointer;color:#171331;background:linear-gradient(90deg,#ffe45c,#ff9d45)}.btn.secondary{color:white;background:linear-gradient(90deg,#405be0,#a13fc2)}.btn:disabled{opacity:.45}
-.message{text-align:center;min-height:28px;margin-top:12px;color:#ffe68d;font-weight:bold}.footer{text-align:center;color:#c1cdfb;font-size:12px;margin-top:15px}.hidden{display:none}.end{text-align:center;padding:22px}.end h2{color:#ffe45c}
-@media(max-width:520px){.app{padding:15px}.answers{grid-template-columns:1fr}.stat b{font-size:18px}}
-</style></head><body><main class="app">
-<header><div class="logo">🏆 تحدّي المليون</div><div class="sub">تبدأ سهلة جداً ثم ترتفع الصعوبة تدريجياً حتى تصل إلى أسئلة التحدّي</div></header>
-<section id="game"><div class="stats"><div class="stat"><small>السؤال</small><b id="number">1</b></div><div class="stat"><small>التدرّج</small><b id="level">سهل جداً</b></div><div class="stat"><small>النقاط</small><b id="score">0</b></div><div class="stat"><small>الوقت</small><b id="seconds">40</b></div></div>
-<div class="timer-wrap"><div class="timer" id="bar"></div></div><div class="question" id="question"></div><div class="answers" id="answers"></div>
-<div class="message" id="message"></div><div class="controls"><button class="btn secondary" id="skip">تخطي السؤال</button><button class="btn" id="next" disabled>السؤال التالي</button></div></section>
-<section id="end" class="end hidden"><h2>انتهت الجولة!</h2><p id="finalScore"></p><button class="btn" id="restart">العب مرة ثانية</button></section>
-<div class="footer">40 ثانية لكل سؤال • 50 سؤالاً • من السهل جداً إلى الصعب بالتدريج</div></main>
+:root{--gold:#ffd85a;--cyan:#58eaff;--panel:#111d55;--line:#6679db}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:14px;display:flex;align-items:center;justify-content:center;font-family:Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 15% 10%,#6936b9 0,transparent 32%),radial-gradient(circle at 90% 90%,#007caa 0,transparent 35%),linear-gradient(135deg,#050923,#12144b 58%,#062d49)}.app{width:min(900px,100%);padding:20px;border:1px solid #8c91ff;border-radius:25px;background:linear-gradient(145deg,#1d2c78f5,#101638f7);box-shadow:0 18px 60px #0009}.head{text-align:center}.logo{font-size:clamp(28px,6vw,43px);font-weight:900;color:var(--gold);text-shadow:0 0 20px #ffb000}.sub{color:#d6ddff;margin:8px 0 16px}.layout{display:grid;grid-template-columns:1fr 205px;gap:16px}.main{min-width:0}.stats{display:flex;gap:8px;margin-bottom:12px}.stat{flex:1;text-align:center;padding:9px;background:#0b1747;border:1px solid var(--line);border-radius:13px}.stat small{display:block;color:#c6d1ff;font-size:12px}.stat b{display:block;color:var(--cyan);font-size:20px;margin-top:3px}.level{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#392c83;border:1px solid #9c82ff;border-radius:12px;padding:10px 13px;margin:12px 0}.level strong{color:var(--gold)}.timer-wrap{height:11px;background:#070d2b;border-radius:20px;overflow:hidden;border:1px solid #6876c9}.timer{height:100%;width:100%;background:linear-gradient(90deg,#36e5a2,#47eaff,#ffe45c,#ff5b9e);transition:width 1s linear}.question{min-height:120px;margin:17px 0 13px;padding:20px 15px;display:grid;place-items:center;text-align:center;line-height:1.7;font-size:clamp(19px,4vw,25px);background:linear-gradient(120deg,#304bb5,#7135a6);border:1px solid #a99aff;border-radius:18px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{min-height:62px;padding:13px;text-align:right;font:inherit;color:white;cursor:pointer;border-radius:13px;border:1px solid #739dff;background:linear-gradient(120deg,#164e91,#49318c)}.answer:disabled{cursor:default;opacity:.95}.answer.correct{background:#087456;border-color:#39e5a5}.answer.wrong{background:#8b2455;border-color:#ff68a8}.controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:14px}.btn{border:0;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:bold;cursor:pointer;color:#19132e;background:linear-gradient(90deg,#ffe45c,#ff9d45)}.btn.alt{color:#fff;background:linear-gradient(90deg,#405be0,#943dc0)}.btn:disabled{opacity:.4;cursor:not-allowed}.message{text-align:center;min-height:27px;margin-top:12px;color:#ffe68d;font-weight:bold}.ladder{padding:12px;background:#09143c;border:1px solid #5f72cb;border-radius:16px}.ladder h3{text-align:center;color:var(--gold);margin:3px 0 10px}.step{padding:7px 9px;margin:4px 0;border-radius:8px;display:flex;justify-content:space-between;color:#dce4ff;font-size:13px}.step.active{background:#80601b;color:#fff4b1;border:1px solid var(--gold);font-weight:bold}.step.safe{color:#70f0c0}.hidden{display:none}.end{text-align:center;padding:30px 10px}.end h2{color:var(--gold);font-size:30px}.foot{text-align:center;color:#bfcafa;font-size:12px;margin-top:14px}@media(max-width:650px){.layout{grid-template-columns:1fr}.ladder{order:2}.ladder-list{display:grid;grid-template-columns:1fr 1fr;gap:2px}.answers{grid-template-columns:1fr}.app{padding:14px}.stat b{font-size:17px}}
+</style></head><body><main class="app"><header class="head"><div class="logo">🏆 تحدّي المليون</div><div class="sub">مسابقة على طريقة من سيربح المليون — ستة مستويات متدرجة</div><div id="bankStatus" style="margin:10px auto;padding:10px;border-radius:12px;background:#0b1747;color:#ffe68d;font-size:14px">جارٍ تجهيز بنك الأسئلة...</div><div style="color:#d6ddff;font-size:13px">عدد الأسئلة المحمّلة: <b id="bankCount">0</b></div></header>
+<section id="game"><div class="layout"><div class="main"><div class="stats"><div class="stat"><small>السؤال</small><b id="number">1 / 30</b></div><div class="stat"><small>الجائزة</small><b id="score">0</b></div><div class="stat"><small>الوقت</small><b id="seconds">40</b></div></div><div class="timer-wrap"><div class="timer" id="bar"></div></div><div class="level"><span>درجة الصعوبة</span><strong id="levelName">سهل جداً</strong></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="message" id="message"></div><div class="controls"><button class="btn alt" id="fifty">حذف إجابتين 50:50</button><button class="btn alt" id="skip">تخطي السؤال</button><button class="btn" id="next" disabled>السؤال التالي</button></div></div><aside class="ladder"><h3>سُلّم الجوائز</h3><div id="ladderList" class="ladder-list"></div></aside></div></section>
+<section id="end" class="end hidden"><h2>انتهت المسابقة!</h2><p id="finalScore"></p><button class="btn" id="restart">العب مرة ثانية</button></section><div class="foot">بنك الأسئلة الفصيح يُحمّل عبر الإنترنت — 30 سؤالاً في كل محاولة — حفظ الأسئلة السابقة لمنع التكرار — 40 ثانية لكل سؤال. مصدر الأسئلة: QCRI ArabicCulturalQA (CC BY-NC-SA 4.0).</div></main>
 <script>
-const BANK=[
-["سهل","تاريخ","ما اسم الحضارة التي بنت الأهرامات في الجيزة؟",["الحضارة المصرية القديمة","الحضارة الرومانية","الحضارة اليونانية","الحضارة الفارسية"],0],
-["سهل","رياضة","كم عدد لاعبي فريق كرة القدم داخل الملعب؟",["11 لاعباً","9 لاعبين","7 لاعبين","12 لاعباً"],0],
-["سهل","جغرافيا","ما عاصمة العراق؟",["بغداد","البصرة","أربيل","الموصل"],0],
-["سهل","علوم","أي كوكب يُعرف بالكوكب الأحمر؟",["المريخ","الزهرة","المشتري","زحل"],0],
-["سهل","ثقافة","من كتب مسرحية روميو وجولييت؟",["ويليام شكسبير","نجيب محفوظ","تولستوي","فيكتور هوغو"],0],
-["سهل","رياضة","كم حلقة في الشعار الأولمبي؟",["5","4","6","7"],0],
-["سهل","جغرافيا","ما أكبر محيط على سطح الأرض؟",["المحيط الهادئ","الأطلسي","الهندي","المتجمد الشمالي"],0],
-["سهل","علوم","ما الغاز الذي يحتاجه الإنسان للتنفس؟",["الأكسجين","النيتروجين","الهيدروجين","الهيليوم"],0],
-["سهل","تاريخ","من أول الخلفاء الراشدين؟",["أبو بكر الصديق","عمر بن الخطاب","عثمان بن عفان","علي بن أبي طالب"],0],
-["سهل","ثقافة","ما اللغة الرسمية في البرازيل؟",["البرتغالية","الإسبانية","الإنجليزية","الفرنسية"],0],
-["سهل","رياضة","في أي رياضة يُستخدم المضرب والكرة الصفراء؟",["التنس","كرة اليد","السباحة","الملاكمة"],0],
-["سهل","جغرافيا","أي دولة تشتهر ببرج إيفل؟",["فرنسا","إيطاليا","ألمانيا","إسبانيا"],0],
-["سهل","علوم","كم عدد أضلاع المثلث؟",["3","4","5","6"],0],
-["سهل","تاريخ","في أي قارة نشأت الحضارة الفرعونية؟",["أفريقيا","آسيا","أوروبا","أمريكا"],0],
-["سهل","ثقافة","من مؤلف رواية البؤساء؟",["فيكتور هوغو","شكسبير","مارك توين","جورج أورويل"],0],
-["متوسط","تاريخ","في أي عام سقطت القسطنطينية بيد العثمانيين؟",["1453","1492","1517","1402"],0],
-["متوسط","رياضة","أي دولة فازت بكأس العالم لكرة القدم 2010؟",["إسبانيا","هولندا","ألمانيا","الأرجنتين"],0],
-["متوسط","جغرافيا","ما المضيق الذي يفصل آسيا عن أمريكا الشمالية؟",["بيرينغ","جبل طارق","ملقا","هرمز"],0],
-["متوسط","علوم","ما وحدة قياس المقاومة الكهربائية؟",["الأوم","الفولت","الأمبير","الواط"],0],
-["متوسط","ثقافة","من رسم لوحة الموناليزا؟",["ليوناردو دافنشي","بابلو بيكاسو","فنسنت فان غوخ","كلود مونيه"],0],
-["متوسط","تاريخ","من القائد القرطاجي الذي عبر جبال الألب؟",["حنبعل","سكيبيو","يوليوس قيصر","الإسكندر"],0],
-["متوسط","رياضة","في أي رياضة تُقام بطولة رولان غاروس؟",["التنس","الغولف","الرجبي","الكريكيت"],0],
-["متوسط","جغرافيا","ما أعلى قمة جبلية في أفريقيا؟",["كليمنجارو","جبل كينيا","إلبروس","أطلس"],0],
-["متوسط","علوم","أي جزء من الخلية مسؤول غالباً عن إنتاج الطاقة؟",["الميتوكوندريا","النواة","الريبوسوم","جهاز غولجي"],0],
-["متوسط","ثقافة","من مؤلف رواية مئة عام من العزلة؟",["غابرييل غارسيا ماركيز","نجيب محفوظ","باولو كويلو","فيكتور هوغو"],0],
-["متوسط","تاريخ","في أي سنة بدأت الثورة الفرنسية؟",["1789","1776","1815","1848"],0],
-["متوسط","رياضة","ما المسافة الرسمية لسباق الماراثون تقريباً؟",["42.195 كم","40 كم","45 كم","50 كم"],0],
-["متوسط","جغرافيا","ما عاصمة نيوزيلندا؟",["ويلينغتون","أوكلاند","سيدني","كانبرا"],0],
-["متوسط","علوم","ما الغاز الأكثر وفرة في الغلاف الجوي للأرض؟",["النيتروجين","الأكسجين","الأرجون","ثاني أكسيد الكربون"],0],
-["متوسط","ثقافة","في أي بلد نشأ فن الأوريغامي؟",["اليابان","الصين","كوريا","تايلاند"],0],
-["متوسط","تاريخ","ما عاصمة الدولة العباسية في بدايتها؟",["بغداد","دمشق","القاهرة","قرطبة"],0],
-["متوسط","رياضة","كم لاعباً من الفريق الواحد يشارك داخل ملعب كرة السلة؟",["5","6","7","11"],0],
-["متوسط","جغرافيا","أي نهر يمر بمدينة بغداد؟",["دجلة","الفرات","النيل","الأردن"],0],
-["متوسط","علوم","ما قيمة الرقم الهيدروجيني للماء النقي عند 25 درجة مئوية؟",["7","5","9","14"],0],
-["متوسط","ثقافة","من صاحب رواية 1984؟",["جورج أورويل","ألدوس هكسلي","فرانز كافكا","همنغواي"],0],
-["أصعب قليلاً","تاريخ","ما اسم المعاهدة التي أنهت الحرب العالمية الأولى مع ألمانيا؟",["فرساي","لوزان","سيفر","وستفاليا"],0],
-["أصعب قليلاً","رياضة","أي بلد استضاف أول كأس عالم لكرة القدم عام 1930؟",["الأوروغواي","إيطاليا","فرنسا","البرازيل"],0],
-["أصعب قليلاً","جغرافيا","أي دولة تحيط بها جنوب أفريقيا بالكامل؟",["ليسوتو","بوتسوانا","ناميبيا","زيمبابوي"],0],
-["أصعب قليلاً","علوم","ما العنصر الكيميائي الذي رمزه W؟",["التنغستن","القصدير","الفضة","الزنك"],0],
-["أصعب قليلاً","ثقافة","من نحت تمثال المفكر؟",["أوغست رودان","مايكل أنجلو","دوناتيلو","برنيني"],0],
-["أصعب قليلاً","تاريخ","أي حضارة شيدت مدينة ماتشو بيتشو؟",["الإنكا","المايا","الأزتك","الفينيقيون"],0],
-["أصعب قليلاً","رياضة","أي لاعب تنس اشتهر بلقب رافا؟",["رافائيل نادال","روجر فيدرر","نوفاك ديوكوفيتش","آندي موراي"],0],
-["أصعب قليلاً","جغرافيا","أي نهر يُعد الأطول في أوروبا؟",["الفولغا","الدانوب","الراين","السين"],0],
-["أصعب قليلاً","علوم","ما العملية التي تحول فيها النباتات ضوء الشمس إلى طاقة كيميائية؟",["البناء الضوئي","التخمّر","التنفس الخلوي","النتح"],0],
-["أصعب قليلاً","ثقافة","أي شاعر عربي لُقّب بشاعر النيل؟",["حافظ إبراهيم","أحمد شوقي","إيليا أبو ماضي","بدر شاكر السياب"],0],
-["صعب","تاريخ","أي ملك إنجليزي ارتبط اسمه بوثيقة الماغنا كارتا؟",["الملك جون","ريتشارد الأول","هنري الثامن","إدوارد الثالث"],0],
-["صعب","رياضة","في أي سنة أُقيمت أول دورة ألعاب أولمبية حديثة؟",["1896","1900","1888","1912"],0],
-["صعب","جغرافيا","ما عاصمة كازاخستان؟",["أستانا","ألماتي","طشقند","بيشكك"],0],
-["صعب","علوم","ما سرعة الضوء في الفراغ تقريباً؟",["300 ألف كم/ث","30 ألف كم/ث","150 ألف كم/ث","3 ملايين كم/ث"],0],
-["صعب","ثقافة","ما اللغة الأصلية التي كُتبت بها الإلياذة؟",["اليونانية القديمة","اللاتينية","السنسكريتية","العبرية"],0]
+const groups=[
+{name:'سهل جداً',qs:[
+['ما عاصمة العراق؟','بغداد',['البصرة','أربيل','الموصل']],['كم عدد أيام الأسبوع؟','7',['5','6','8']],['ما الكوكب الذي نعيش عليه؟','الأرض',['المريخ','الزهرة','المشتري']],['ما لون الموز الناضج غالباً؟','الأصفر',['الأزرق','الأحمر','البنفسجي']],['كم عدد فصول السنة؟','4',['2','3','5']],
+['ما الحيوان الذي يُلقب بملك الغابة؟','الأسد',['النمر','الفيل','الذئب']],['كم عيناً للإنسان عادة؟','عينان',['عين واحدة','ثلاث عيون','أربع عيون']],['ما عاصمة مصر؟','القاهرة',['الإسكندرية','الأقصر','أسوان']],['أي عضو نستخدمه للسمع؟','الأذن',['العين','الأنف','اللسان']],['كم شهراً في السنة؟','12',['10','11','13']],['ما النجم الذي يضيء الأرض نهاراً؟','الشمس',['القمر','الشعرى','الزهرة']],['ما الحيوان الذي يعطي الحليب ويُربّى في المزارع؟','البقرة',['الأسد','الثعلب','النسر']],['ما عاصمة السعودية؟','الرياض',['جدة','مكة','الدمام']],['كم عدد أصابع اليد الواحدة؟','5',['4','6','7']],['أي وسيلة نقل تسير على السكة الحديدية؟','القطار',['السفينة','الطائرة','الحافلة']]
+]},
+{name:'سهل',qs:[
+['في أي قارة تقع مصر؟','أفريقيا',['آسيا','أوروبا','أمريكا الجنوبية']],['كم لاعباً يشارك من كل فريق داخل ملعب كرة القدم؟','11',['9','10','12']],['ما الحيوان المعروف بسفينة الصحراء؟','الجمل',['الحصان','الفيل','الغزال']],['ما الغاز الذي تحتاجه النار للاشتعال؟','الأكسجين',['النيتروجين','الهيليوم','الهيدروجين']],['من كتب رواية البؤساء؟','فيكتور هوغو',['تولستوي','شكسبير','نجيب محفوظ']],
+['ما عاصمة فرنسا؟','باريس',['ليون','مرسيليا','نيس']],['ما أكبر حيوان بري؟','الفيل الأفريقي',['وحيد القرن','الزرافة','فرس النهر']],['كم عدد أضلاع المثلث؟','3',['4','5','6']],['أي كوكب يُعرف بالكوكب الأحمر؟','المريخ',['الزهرة','زحل','عطارد']],['ما العملة الرسمية لليابان؟','الين',['الوون','اليوان','الروبية']],['في أي رياضة تُستخدم المضارب والريشة؟','تنس الريشة',['كرة اليد','الهوكي','البيسبول']],['ما البحر الذي يفصل السعودية عن أفريقيا؟','البحر الأحمر',['بحر العرب','البحر الأسود','بحر قزوين']],['من رسم لوحة الموناليزا؟','ليوناردو دافنشي',['فان غوخ','بيكاسو','رامبرانت']],['ما عاصمة الأردن؟','عمّان',['إربد','العقبة','الزرقاء']],['أي مادة يجذبها المغناطيس بقوة؟','الحديد',['الخشب','الزجاج','البلاستيك']]
+]},
+{name:'متوسط من العيار الخفيف',qs:[
+['في أي عام انتهت الحرب العالمية الثانية؟','1945',['1939','1942','1950']],['ما أكبر محيط في العالم؟','المحيط الهادئ',['الأطلسي','الهندي','المتجمد الشمالي']],['كم عدد عظام جسم الإنسان البالغ تقريباً؟','206',['180','220','250']],['ما النادي الذي يُلقب بالملكي في إسبانيا؟','ريال مدريد',['برشلونة','أتلتيكو مدريد','إشبيلية']],['ما العنصر الكيميائي الذي رمزه Fe؟','الحديد',['الفضة','الفلور','الفسفور']],
+['ما عاصمة أستراليا؟','كانبيرا',['سيدني','ملبورن','بيرث']],['من أول إنسان مشى على سطح القمر؟','نيل آرمسترونغ',['يوري غاغارين','باز ألدرن','جون غلين']],['ما العضو الذي يضخ الدم في جسم الإنسان؟','القلب',['الرئة','الكبد','الكلى']],['كم عدد حلقات شعار الألعاب الأولمبية؟','5',['4','6','7']],['ما اسم العملية التي تصنع بها النباتات غذاءها؟','البناء الضوئي',['التبخر','التكاثف','التخمّر']],['ما عاصمة تركيا؟','أنقرة',['إسطنبول','إزمير','أنطاليا']],['في أي دولة تقع مدينة البتراء الأثرية؟','الأردن',['العراق','مصر','لبنان']],['ما أصغر عدد أولي؟','2',['1','3','0']],['أي غاز يشكّل النسبة الأكبر من الغلاف الجوي؟','النيتروجين',['الأكسجين','ثاني أكسيد الكربون','الهيدروجين']],['من مؤلف مسرحية روميو وجولييت؟','ويليام شكسبير',['تشارلز ديكنز','جورج أورويل','مارك توين']]
+]},
+{name:'متوسط من العيار الصعب',qs:[
+['ما اسم المعاهدة التي أنهت الحرب العالمية الأولى رسمياً مع ألمانيا؟','معاهدة فرساي',['معاهدة لوزان','معاهدة باريس','معاهدة روما']],['ما المضيق الذي يفصل بين المغرب وإسبانيا؟','مضيق جبل طارق',['مضيق هرمز','باب المندب','مضيق البوسفور']],['من العالم الذي وضع قوانين الحركة الثلاثة؟','إسحاق نيوتن',['ألبرت أينشتاين','غاليليو','ماكسويل']],['كم عدد أضلاع الشكل الاثنا عشري؟','12',['10','11','14']],['في أي مدينة يقع متحف اللوفر؟','باريس',['روما','مدريد','لندن']],
+['ما عاصمة النرويج؟','أوسلو',['بيرغن','ستوكهولم','هلسنكي']],['ما الوحدة المستخدمة لقياس التردد؟','الهرتز',['الجول','النيوتن','الباسكال']],['أي نهر يمر بمدينة بغداد؟','دجلة',['الفرات','النيل','الأردن']],['من العالم المسلم المرتبط بتأسيس علم الجبر؟','الخوارزمي',['ابن الهيثم','الرازي','البيروني']],['ما اسم أكبر قمر لكوكب زحل؟','تيتان',['أوروبا','غانيميد','فوبوس']],['في أي عام تأسست الأمم المتحدة؟','1945',['1919','1939','1955']],['ما عاصمة البرتغال؟','لشبونة',['بورتو','مدريد','إشبيلية']],['أي طبقة من الغلاف الجوي تحدث فيها معظم الظواهر الجوية؟','التروبوسفير',['الستراتوسفير','الميزوسفير','الثرموسفير']],['ما الرمز الكيميائي للصوديوم؟','Na',['So','S','N']],['من صاحب لوحة ليلة النجوم؟','فنسنت فان غوخ',['كلود مونيه','سلفادور دالي','بابلو بيكاسو']]
+]},
+{name:'صعب من العيار السهل',qs:[
+['ما عاصمة كازاخستان؟','أستانا',['ألماتي','طشقند','بيشكيك']],['من مؤلف كتاب «الأمير»؟','نيكولو مكيافيلي',['دانتي','أفلاطون','جان جاك روسو']],['ما اسم أعمق نقطة معروفة في المحيطات؟','تشالنجر ديب',['خندق بورتوريكو','خندق جاوة','حوض أريتريا']],['أي حضارة قديمة اشتهرت بالكتابة المسمارية؟','السومرية',['الإغريقية','الرومانية','الفينيقية']],['ما الوحدة الأساسية لقياس شدة التيار الكهربائي؟','الأمبير',['الفولت','الأوم','الواط']],
+['ما عاصمة إثيوبيا؟','أديس أبابا',['نيروبي','أسمرة','كمبالا']],['أي عالم وضع مقياساً مشهوراً لدرجة الحموضة؟','سورنسن',['مندليف','فاراداي','لافوازييه']],['ما اسم المضيق الذي يصل البحر الأحمر بخليج عدن؟','باب المندب',['هرمز','ملقا','جبل طارق']],['من كتب «مقدمة ابن خلدون»؟','ابن خلدون',['الطبري','المسعودي','الجاحظ']],['أي دولة تُعرف تاريخياً باسم بلاد فارس؟','إيران',['العراق','أفغانستان','أرمينيا']],['ما العنصر الأكثر وفرة في القشرة الأرضية؟','الأكسجين',['السيليكون','الألمنيوم','الحديد']],['في أي مدينة إيطالية يقع برج بيزا المائل؟','بيزا',['فلورنسا','روما','ميلانو']],['ما اسم العلم الذي يدرس الزلازل؟','علم الزلازل',['علم الأرصاد','علم المحيطات','علم الأحافير']],['أي لاعب شطرنج حمل لقب بطل العالم لسنوات طويلة ابتداءً من 1985؟','غاري كاسباروف',['بوبي فيشر','ماغنوس كارلسن','أناتولي كاربوف']],['ما عاصمة أوزبكستان؟','طشقند',['سمرقند','بخارى','ألماتي']]
+]},
+{name:'صعب من العيار الصعب',qs:[
+['في أي سنة سقطت القسطنطينية بيد العثمانيين؟','1453',['1415','1492','1520']],['ما العنصر الذي عدده الذري 74؟','التنغستن',['الرينيوم','الأوزميوم','التنتالوم']],['من صاحب نظرية الانجراف القاري؟','ألفريد فغنر',['تشارلز ليل','جيمس هوتون','لويس أغاسيز']],['ما الاسم القديم لمدينة إسطنبول قبل القسطنطينية؟','بيزنطة',['أنطاكية','أفسس','نيقية']],['أي عالم رياضيات ارتبط اسمه بمبرهنة عدم الاكتمال؟','كورت غودل',['برتراند راسل','ديفيد هيلبرت','آلان تورنغ']],
+['ما اسم المعاهدة التي قسمت مناطق النفوذ بين بريطانيا وفرنسا في المشرق خلال الحرب العالمية الأولى؟','سايكس بيكو',['فرساي','سان ريمو','سيفر']],['ما العدد الذري لعنصر الرينيوم؟','75',['72','74','77']],['من مؤلف كتاب «رسالة الغفران»؟','أبو العلاء المعري',['ابن المقفع','الجاحظ','أبو حيان التوحيدي']],['ما اسم التحول المباشر من الحالة الصلبة إلى الغازية؟','التسامي',['التكاثف','التجمد','الترسيب']],['أي قمر في المجموعة الشمسية يمتلك بحيرات من الميثان السائل على سطحه؟','تيتان',['آيو','فوبوس','تريتون']],['ما اسم المقياس المستخدم لتحديد صلادة المعادن؟','مقياس موهس',['مقياس ريختر','مقياس بوفورت','مقياس ميركالي']],['في أي عام وقعت معركة عين جالوت؟','1260',['1099','1187','1258']],['ما اسم الجسيم الحامل للقوة الكهرومغناطيسية؟','الفوتون',['الغلوون','النيوترينو','البوزون W']],['من الرياضي الذي صاغ مجموعة نظرية المجموعات الحديثة؟','جورج كانتور',['ليونارد أويلر','كارل غاوس','هنري بوانكاريه']],['ما اسم أقدم ملحمة أدبية معروفة وصلت إلينا؟','ملحمة جلجامش',['الإلياذة','الأوديسة','الإنيادة']]
+]}
 ];
-const $=id=>document.getElementById(id);let pos=0,score=0,time=40,tick=null,locked=false;
-function start(){clearInterval(tick);pos=0;score=0;$('game').classList.remove('hidden');$('end').classList.add('hidden');show()}
-function show(){clearInterval(tick);locked=false;time=40;$('seconds').textContent=time;$('bar').style.width='100%';$('number').textContent=pos+1;$('level').textContent=pos<10?'سهل جداً':pos<20?'سهل':pos<35?'متوسط':pos<45?'متوسط مرتفع':'صعب خفيف';$('score').textContent=score;$('message').textContent='';$('next').disabled=true;let q=BANK[pos];$('question').textContent=q[1]+' • '+q[2];$('answers').innerHTML='';let opts=q[3].map((v,i)=>({v,correct:i===q[4]}));for(let i=opts.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}opts.forEach(o=>{let b=document.createElement('button');b.className='answer';b.textContent=o.v;b.onclick=()=>answer(b,o.correct);$('answers').appendChild(b)});tick=setInterval(()=>{time--;$('seconds').textContent=time;$('bar').style.width=(time/40*100)+'%';if(time<=0){clearInterval(tick);locked=true;document.querySelectorAll('.answer').forEach(b=>b.disabled=true);$('message').textContent='انتهى الوقت!';$('next').disabled=false}},1000)}
-function answer(btn,ok){if(locked)return;clearInterval(tick);locked=true;document.querySelectorAll('.answer').forEach(b=>b.disabled=true);if(ok){btn.classList.add('correct');score+=100;$('message').textContent='إجابة صحيحة! +100 نقطة'}else{btn.classList.add('wrong');$('message').textContent='إجابة غير صحيحة، حاول بالسؤال التالي.';document.querySelectorAll('.answer').forEach(b=>{if(b.textContent===BANK[pos][3][BANK[pos][4]])b.classList.add('correct')})}$('score').textContent=score;$('next').disabled=false}
-function next(){if(pos<BANK.length-1){pos++;show()}else{clearInterval(tick);$('game').classList.add('hidden');$('end').classList.remove('hidden');$('finalScore').textContent=`حصلت على ${score} نقطة من ${BANK.length*100} نقطة.`}}
-$('skip').onclick=()=>{if(locked)return;clearInterval(tick);locked=true;document.querySelectorAll('.answer').forEach(b=>b.disabled=true);$('message').textContent='تم تخطي السؤال.';$('next').disabled=false};$('next').onclick=()=>{if(!$('next').disabled)next()};$('restart').onclick=start;start();
-</script></body></html>
+
+const prizes=[100,200,300,500,1000,1500,2000,3000,4000,5000,7000,9000,12000,16000,20000,30000,40000,50000,65000,80000,100000,150000,200000,300000,400000,500000,600000,700000,850000,1000000];
+const $=id=>document.getElementById(id);
+let bank=[],all=[],pos=0,score=0,time=40,tick=null,locked=false,usedFifty=false;
+const HISTORY_KEY='million_used_fusha_bank_v5';
+const LEVELS=['سهل جداً','سهل','متوسط من العيار الخفيف','متوسط من العيار الصعب','صعب من العيار السهل','صعب من العيار الصعب'];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function getUsed(){try{return new Set(JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]'))}catch(e){return new Set()}}
+function saveUsed(set){try{localStorage.setItem(HISTORY_KEY,JSON.stringify([...set]))}catch(e){}}
+function norm(s){return String(s||'').toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function rowToQuestion(r,split,index){
+  const q=String(r.question||r.prompt||'').trim();
+  const opts=[r.A,r.B,r.C,r.D].map(x=>String(x??'').trim());
+  if(!q||opts.some(x=>!x)||new Set(opts.map(norm)).size!==4)return null;
+  const raw=r.answer??r.correct_answer??r.correctAnswer;
+  let answerIndex=-1;
+  if(typeof raw==='number') answerIndex=raw>=0&&raw<=3?raw:-1;
+  else {
+    const a=String(raw??'').trim();
+    if(/^[ABCD]$/i.test(a)) answerIndex='ABCD'.indexOf(a.toUpperCase());
+    else if(/^[0-3]$/.test(a)) answerIndex=Number(a);
+    else answerIndex=opts.findIndex(x=>norm(x)===norm(a));
+  }
+  if(answerIndex<0||answerIndex>3)return null;
+  return {id:'msa-'+norm(q),text:q,opts,correct:opts[answerIndex],sourceSplit:split};
+}
+function assignLevels(items){
+  // Dataset does not supply a verified difficulty score; use question-length bands as a rough progression.
+  const sorted=[...items].sort((a,b)=>a.text.length-b.text.length);
+  const buckets=Array.from({length:6},()=>[]);
+  sorted.forEach((q,i)=>buckets[Math.min(5,Math.floor(i*6/sorted.length))].push(q));
+  buckets.forEach((arr,i)=>arr.forEach(q=>q.level=LEVELS[i]));
+  return buckets.flat();
+}
+async function fetchFushaBank(){
+  const status=$('bankStatus');
+  status.textContent='جارٍ تحميل بنك الأسئلة العربية الفصحى... قد يستغرق ذلك بعض الوقت عند أول تشغيل.';
+  const base='https://datasets-server.huggingface.co';
+  const dataset='QCRI/ArabicCulturalQA';
+  const splits=['train','validation','test'];
+  const candidates=['msa','MSA','modern_standard_arabic','Modern Standard Arabic','fusha','الفصحى'];
+  const found=[];
+  for(const split of splits){
+    let first=null, dialectValue=null;
+    for(const val of candidates){
+      const where=`"dialect"='${val.replace(/'/g,"''")}'`;
+      const url=base+'/filter?'+new URLSearchParams({dataset,config:'mcq',split,where,offset:'0',length:'100'});
+      try{
+        const res=await fetch(url);
+        if(!res.ok)continue;
+        const data=await res.json();
+        if(Array.isArray(data.rows)&&data.rows.length){
+          first=data; dialectValue=val; break;
+        }
+      }catch(e){}
+    }
+    if(!first) continue;
+    const total=Number(first.num_rows_total||first.rows.length);
+    const pages=[];
+    for(let offset=0;offset<total;offset+=100) pages.push(offset);
+    const rows=[...first.rows];
+    let cursor=0;
+    async function worker(){
+      while(cursor<pages.length){
+        const off=pages[cursor++];
+        if(off===0)continue;
+        const where=`"dialect"='${dialectValue.replace(/'/g,"''")}'`;
+        const url=base+'/filter?'+new URLSearchParams({dataset,config:'mcq',split,where,offset:String(off),length:'100'});
+        try{
+          const res=await fetch(url);
+          if(res.ok){const data=await res.json();rows.push(...(data.rows||[]));}
+        }catch(e){}
+      }
+    }
+    await Promise.all(Array.from({length:8},worker));
+    rows.forEach((item,i)=>{
+      const q=rowToQuestion(item.row||{},split,i);
+      if(q)found.push(q);
+    });
+    status.textContent=`تم جلب ${found.length.toLocaleString('en-US')} سؤالاً فصيحاً صالحاً...`;
+  }
+  const unique=new Map();
+  for(const q of found) if(!unique.has(q.id)) unique.set(q.id,q);
+  const deduped=[...unique.values()];
+  if(deduped.length<5000) throw new Error(`لم يتوفر 5000 سؤال فصيح فريد؛ المتاح بعد إزالة التكرار ${deduped.length}.`);
+  return assignLevels(shuffle(deduped).slice(0,5000));
+}
+function makeFallback(){
+  const out=[];
+  groups.forEach((g,gi)=>g.qs.forEach((q,qi)=>out.push({id:`fallback-${gi}-${qi}`,level:g.name,text:q[0],correct:q[1],opts:shuffle([q[1],...q[2]])})));
+  return out;
+}
+function prepare(){
+  const used=getUsed();
+  const fresh=shuffle(bank.filter(q=>!used.has(q.id)));
+  const chosen=[];
+  for(const level of LEVELS){
+    const group=fresh.filter(q=>q.level===level);
+    chosen.push(...shuffle(group).slice(0,5));
+  }
+  all=chosen;
+}
+function renderLadder(){
+  $('ladderList').innerHTML=prizes.map((p,i)=>`<div class="step ${i===pos?'active':''} ${[9,19,29].includes(i)?'safe':''}"><span>${i+1}. ${p.toLocaleString('en-US')}</span><span>${[9,19,29].includes(i)?'★':''}</span></div>`).reverse().join('');
+}
+function start(){
+  clearInterval(tick);prepare();pos=0;score=0;usedFifty=false;$('fifty').disabled=false;
+  $('game').classList.remove('hidden');$('end').classList.add('hidden');
+  if(all.length<30){
+    $('game').classList.add('hidden');$('end').classList.remove('hidden');
+    $('finalScore').textContent=`لم تبقَ 30 سؤالاً جديداً موزعة على المستويات الستة. المتبقي: ${all.length}.`;
+    $('restart').textContent='إعادة ضبط سجل الأسئلة';
+    $('restart').onclick=()=>{localStorage.removeItem(HISTORY_KEY);$('restart').textContent='العب مرة ثانية';start()};
+    return;
+  }
+  $('restart').textContent='العب مرة ثانية';$('restart').onclick=start;show();
+}
+function markCurrentUsed(){const used=getUsed();used.add(all[pos].id);saveUsed(used)}
+function show(){
+  clearInterval(tick);locked=false;time=40;
+  // Save immediately so refreshing or losing cannot bring the same question back.
+  markCurrentUsed();
+  $('seconds').textContent=40;$('bar').style.width='100%';
+  $('number').textContent=`${pos+1} / 30`;$('score').textContent=score.toLocaleString('en-US');
+  $('levelName').textContent=all[pos].level;$('question').textContent=all[pos].text;
+  $('message').textContent='';$('next').disabled=true;$('skip').disabled=false;
+  renderLadder();$('answers').innerHTML='';
+  const opts=shuffle(all[pos].opts);
+  all[pos].displayCorrect=all[pos].correct;
+  all[pos].displayOpts=opts;
+  opts.forEach((v,i)=>{
+    let b=document.createElement('button');b.className='answer';b.textContent=['أ','ب','ج','د'][i]+'. '+v;
+    b.onclick=()=>answer(b,v===all[pos].correct);$('answers').appendChild(b);
+  });
+  tick=setInterval(()=>{time--;$('seconds').textContent=time;$('bar').style.width=(time/40*100)+'%';if(time<=0){clearInterval(tick);lose('انتهى الوقت!');}},1000);
+}
+function lockAll(){locked=true;document.querySelectorAll('.answer').forEach(b=>b.disabled=true)}
+function lose(msg){if(locked)return;clearInterval(tick);lockAll();$('message').textContent=msg+' انتهت المحاولة!';$('skip').disabled=true;$('next').disabled=true;setTimeout(finish,1300)}
+function answer(btn,ok){
+  if(locked)return;clearInterval(tick);lockAll();
+  if(ok){btn.classList.add('correct');$('message').textContent='إجابة صحيحة! أحسنت 👏';score=prizes[pos
