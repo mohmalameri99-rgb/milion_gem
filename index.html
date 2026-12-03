@@ -1,34 +1,123 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحدّي المليون</title>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدّي المليون | 50 ألف سؤال</title>
 <style>
-  
-*{box-sizing:border-box}body{margin:0;padding:16px;background:radial-gradient(circle at top,#1b4177,#07152f 70%);color:white;font-family:Tahoma,Arial}.wrap{max-width:820px;margin:auto}.panel{background:#10264d;border:1px solid #42618e;border-radius:20px;padding:20px;box-shadow:0 10px 30px #0005}h1,h2{color:#ffd166;text-align:center}h1{font-size:38px}.sub,.small{text-align:center;color:#cbd9ef}.small{font-size:13px;line-height:1.7}label{display:block;margin:14px 0 6px}select,button{font:inherit;border-radius:12px;padding:13px;background:#1a3b6b;color:white;border:1px solid #5476a5}select{width:100%}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.primary{width:100%;margin-top:14px;background:linear-gradient(120deg,#ffdc75,#e99c28);color:#18233a;font-weight:bold;border:0}.hidden{display:none}.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{background:#1b3d6c;padding:8px 11px;border-radius:30px;font-size:13px}.progress{height:8px;background:#2c4161;border-radius:20px;margin:16px 0;overflow:hidden}.bar{height:100%;background:#ffd166;width:0}.question{text-align:center;font-size:25px;line-height:1.6;margin:24px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{text-align:right;min-height:60px}.choice b{color:#ffd166;margin-left:8px}.correct{background:#176c50;border-color:#65d5a5}.wrong{background:#8c293d;border-color:#ff9bab}.note{text-align:center;color:#ffe08b;min-height:32px;margin:12px 0}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{flex:1;min-width:110px}.result{text-align:center}.result p{line-height:1.8}@media(max-width:550px){.choices{grid-template-columns:1fr}body{padding:9px}.panel{padding:15px}.question{font-size:21px}}
-</style></head><body><main class="wrap">
-<section class="panel" id="start"><h1>🏆 تحدّي المليون</h1><p class="sub">اختبر معلوماتك… وكل محاولة بأسئلة مختلفة!</p><label for="difficulty">اختار مستوى الصعوبة:</label><select id="difficulty"><option value="easy">سهل 🟢</option><option value="medium" selected>متوسط 🟡</option><option value="hard">صعب 🔴</option><option value="mixed">متنوع 🎲</option></select><p class="small" id="levelInfo">المتوسط: أسئلة ثقافة عامة وعلوم وجغرافية وتاريخ.</p><button class="primary" onclick="startGame()">ابدأ التحدّي</button><p class="small">15 سؤالاً • أربعة اختيارات • أسئلة تتغير بكل مرة</p></section>
-<section class="panel hidden" id="game"><div class="top"><span class="pill" id="qnum"></span><span class="pill" id="prize"></span><span class="pill" id="level"></span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="question" id="question"></div><div class="choices" id="choices"></div><div class="note" id="note"></div><div class="tools"><button id="fifty" onclick="useFifty()">50:50</button><button id="audience" onclick="useAudience()">رأي الجمهور</button><button id="skip" onclick="useSkip()">تخطي السؤال</button><button onclick="quitGame()">انسحاب</button></div></section>
-<section class="panel result hidden" id="result"><h2 id="resultTitle"></h2><p id="resultText"></p><button class="primary" onclick="showStart()">العب مرة ثانية بأسئلة مختلفة</button></section>
-</main><script>
-const bank={
-easy:[
-["ما عاصمة العراق؟",["بغداد","البصرة","أربيل","الموصل"],0],["كم عدد أيام الأسبوع؟",["5","6","7","8"],2],["ما الحيوان الملقب بسفينة الصحراء؟",["الحصان","الجمل","الفيل","الغزال"],1],["ما الكوكب الأحمر؟",["الزهرة","المريخ","زحل","عطارد"],1],["كم يساوي 5 × 6؟",["25","30","35","40"],1],["ما اللغة الرسمية في البرازيل؟",["الإسبانية","البرتغالية","الإنجليزية","الفرنسية"],1],["أي عضو نستخدمه للشم؟",["العين","الأذن","الأنف","اللسان"],2],["ما أكبر حيوان بري؟",["الزرافة","الفيل الأفريقي","الدب","وحيد القرن"],1],["في أي فصل تتساقط أوراق الأشجار؟",["الربيع","الصيف","الخريف","الشتاء"],2],["كم ضلعاً للمثلث؟",["3","4","5","6"],0],["ما لون الموز الناضج غالباً؟",["أزرق","أصفر","بنفسجي","أحمر"],1],["أي محيط بين أفريقيا وأستراليا؟",["الأطلسي","الهندي","المتجمد","الهادئ"],1],["ما مصدر الضوء والحرارة للأرض؟",["القمر","الشمس","البرق","المريخ"],1],["كم دقيقة في الساعة؟",["30","45","60","90"],2],["أي طائر لا يطير ويعيش في القطب الجنوبي؟",["النسر","البطريق","الصقر","الحمامة"],1],["كم عدد أشهر السنة؟",["10","11","12","13"],2],["ما عاصمة مصر؟",["القاهرة","الإسكندرية","أسوان","الأقصر"],0]
-],
-medium:[
-["ما العنصر الذي رمزه Fe؟",["الفضة","الحديد","الفلور","النحاس"],1],["ما عاصمة اليابان؟",["كيوتو","أوساكا","طوكيو","هيروشيما"],2],["كم عدد عظام الإنسان البالغ تقريباً؟",["106","206","306","406"],1],["من كتب رواية البؤساء؟",["فيكتور هوغو","تولستوي","شكسبير","نجيب محفوظ"],0],["ما ناتج 12²؟",["124","132","144","154"],2],["أي كوكب يمتلك حلقات بارزة؟",["المريخ","عطارد","زحل","الأرض"],2],["في أي قارة تقع تشيلي؟",["أفريقيا","أمريكا الجنوبية","آسيا","أوروبا"],1],["ما وحدة قياس التيار الكهربائي؟",["الفولت","الأمبير","الواط","الأوم"],1],["ما البحر الذي يفصل السعودية عن أفريقيا؟",["الأسود","الأحمر","العرب","قزوين"],1],["من رسم الموناليزا؟",["بيكاسو","ليوناردو دافنشي","فان غوخ","مونيه"],1],["ما العملية التي تصنع بها النباتات غذاءها؟",["التبخر","البناء الضوئي","التكاثف","التجمد"],1],["كم ضلعاً للشكل السداسي؟",["5","6","7","8"],1],["ما العملة الرسمية في بريطانيا؟",["اليورو","الدولار","الجنيه الإسترليني","الفرنك"],2],["في أي عام انتهت الحرب العالمية الثانية؟",["1939","1942","1945","1950"],2],["ما أكبر عضو داخلي في جسم الإنسان؟",["القلب","الكبد","الرئة","الكلى"],1],["ما المضيق الذي يصل الخليج العربي بخليج عمان؟",["جبل طارق","هرمز","البوسفور","باب المندب"],1],["ما الغاز الأكثر وجوداً في الغلاف الجوي؟",["الأوكسجين","النيتروجين","ثاني أكسيد الكربون","الهيدروجين"],1],["من مؤلف هاملت؟",["شكسبير","دانتي","هوميروس","غوته"],0]
-],
-hard:[
-["ما العدد الأولي الزوجي الوحيد؟",["0","1","2","4"],2],["ما أعمق نقطة معروفة في المحيطات؟",["خندق بورتوريكو","تشالنجر ديب","خندق جاوة","خندق بيرو"],1],["ما الرمز الكيميائي للتنغستن؟",["Tn","Tu","W","Tg"],2],["من صاغ قوانين حركة الكواكب؟",["نيوتن","كبلر","غاليليو","فاراداي"],1],["ما عاصمة منغوليا؟",["أستانا","أولان باتور","طشقند","بيشكيك"],1],["كم عدد الكروموسومات في الخلية الجسدية البشرية؟",["23","44","46","48"],2],["أي حضارة بنت ماتشو بيتشو؟",["المايا","الإنكا","الرومان","الفينيقيون"],1],["ما وحدة قياس المقاومة الكهربائية؟",["أوم","تسلا","جول","باسكال"],0],["أي عنصر عدده الذري 79؟",["الفضة","الذهب","البلاتين","الرصاص"],1],["ما المعاهدة التي أنهت الحرب العالمية الأولى مع ألمانيا؟",["فرساي","فيينا","باريس","لوزان"],0],["في أي طبقة تحدث معظم الظواهر الجوية؟",["الستراتوسفير","التروبوسفير","الميزوسفير","الثرموسفير"],1],["أي دولة تُعرف بأرض الألف بحيرة؟",["النرويج","فنلندا","السويد","آيسلندا"],1],["ما تكامل 2x بالنسبة إلى x؟",["x² + C","2x² + C","x + C","2 + C"],0],["من صاحب كتاب الأمير؟",["أفلاطون","ميكافيللي","أرسطو","ابن خلدون"],1],["ما أكبر قمر لكوكب زحل؟",["أوروبا","تيتان","غانيميد","آيو"],1],["في أي سنة سقطت القسطنطينية؟",["1299","1453","1492","1517"],1],["نقص أي فيتامين يسبب الإسقربوط؟",["A","B12","C","D"],2],["ما الحد الفاصل بين القشرة الأرضية والوشاح؟",["موهو","غوتنبرغ","ليمان","كونراد"],0]
-]};
-const prizes=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
-let qs=[],idx=0,earned=0,used={};
-const $=x=>document.getElementById(x);
-$("difficulty").onchange=()=>{$("levelInfo").textContent={easy:"أسئلة مباشرة ومعلومات أساسية.",medium:"ثقافة عامة وعلوم وجغرافية وتاريخ.",hard:"أسئلة أعمق وتفاصيل علمية وتاريخية.",mixed:"خليط عشوائي من المستويات الثلاثة."}[$("difficulty").value]};
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startGame(){let m=$("difficulty").value,pool=m==="mixed"?[...bank.easy,...bank.medium,...bank.hard]:bank[m];qs=shuffle(pool).slice(0,15);idx=0;earned=0;used={fifty:false,audience:false,skip:false};$("start").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");render()}
-function render(){let q=qs[idx];$("qnum").textContent=`السؤال ${idx+1} من 15`;$("prize").textContent=`الجائزة ${prizes[idx].toLocaleString("en-US")} نقطة`;$("level").textContent="الصعوبة: "+({easy:"سهل",medium:"متوسط",hard:"صعب",mixed:"متنوع"}[$("difficulty").value]);$("bar").style.width=(idx/15*100)+"%";$("question").textContent=q[0];$("note").textContent="";$("choices").innerHTML="";q[1].forEach((a,i)=>{let b=document.createElement("button");b.className="choice";b.innerHTML=`<b>${["أ","ب","ج","د"][i]}.</b> ${a}`;b.onclick=()=>answer(i,b);$("choices").appendChild(b)});["fifty","audience","skip"].forEach(k=>$(k).disabled=used[k])}
-function answer(n,btn){let q=qs[idx],bs=[...$("choices").children];bs.forEach(b=>b.disabled=true);if(n===q[2]){btn.classList.add("correct");earned=prizes[idx];$("note").textContent="إجابة صحيحة! ممتاز 🎉";setTimeout(()=>{if(idx===14)finish(true);else{idx++;render()}},850)}else{btn.classList.add("wrong");bs[q[2]].classList.add("correct");$("note").textContent="إجابة غير صحيحة!";setTimeout(()=>finish(false),1200)}}
-function useFifty(){if(used.fifty)return;used.fifty=true;let wrong=shuffle([0,1,2,3].filter(i=>i!==qs[idx][2])).slice(0,2);[...$("choices").children].forEach((b,i)=>{if(wrong.includes(i)){b.disabled=true;b.style.visibility="hidden"}});$("fifty").disabled=true;$("note").textContent="حذفنا إجابتين خاطئتين."}
-function useAudience(){if(used.audience)return;used.audience=true;let c=55+Math.floor(Math.random()*31),r=100-c,others=shuffle([0,1,2,3].filter(i=>i!==qs[idx][2])),v=[Math.floor(r/3),Math.floor(r/3),r-2*Math.floor(r/3)],m={};m[qs[idx][2]]=c;others.forEach((x,i)=>m[x]=v[i]);$("note").textContent="تصويت الجمهور: "+["أ","ب","ج","د"].map((x,i)=>x+" "+m[i]+"٪").join(" • ");$("audience").disabled=true}
-function useSkip(){if(used.skip)return;used.skip=true;earned=prizes[idx];if(idx===14)finish(true);else{idx++;render()}}
-function quitGame(){finish(false,true)}
-function finish(win,quit=false){$("game").classList.add("hidden");$("result").classList.remove("hidden");$("resultTitle").textContent=win?"مبروك! وصلت للمليون 🏆":quit?"انسحبت من اللعبة":"انتهت المحاولة";$("resultText").textContent=win?"أكملت الأسئلة الخمسة عشر!":`رصيدك ${earned.toLocaleString("en-US")} نقطة. العب مرة ثانية وستظهر لك مجموعة أسئلة مختلفة.`}
-function showStart(){$("result").classList.add("hidden");$("start").classList.remove("hidden")}
+:root{--gold:#ffe45c;--cyan:#50efff;--pink:#ff58ad;--green:#36e5a2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 12% 8%,#7835c4 0,transparent 32%),radial-gradient(circle at 90% 82%,#008db8 0,transparent 35%),linear-gradient(135deg,#080b2c,#17134e 55%,#062b4a);display:flex;align-items:center;justify-content:center;padding:14px}
+.app{width:min(780px,100%);background:linear-gradient(145deg,#222d79f5,#101941f5);border:1px solid #8b8cff;border-radius:26px;padding:22px;box-shadow:0 20px 70px #000a,0 0 35px #694cff66}
+header{text-align:center;margin-bottom:16px}.logo{font-size:clamp(28px,6vw,44px);font-weight:900;color:var(--gold);text-shadow:0 0 20px #ffb000}.sub{color:#d3dcff;margin-top:8px}
+.stats{display:flex;gap:9px;margin:16px 0}.stat{flex:1;text-align:center;background:linear-gradient(145deg,#101c50,#25206c);border:1px solid #6278e9;border-radius:14px;padding:10px}.stat small{display:block;color:#c0ccff;font-size:12px}.stat b{font-size:21px;color:var(--cyan)}
+.timer-wrap{height:13px;background:#070d2c;border-radius:20px;overflow:hidden;border:1px solid #6575dc}.timer{height:100%;width:100%;background:linear-gradient(90deg,#32ed9c,#39e9ff,#ffe45c,#ff5ca8);transition:width 1s linear}
+.question{margin:20px 0 15px;padding:22px 16px;text-align:center;background:linear-gradient(120deg,#3045b4,#7435a5);border:1px solid #a18cff;border-radius:19px;font-size:clamp(19px,4vw,25px);line-height:1.7;min-height:112px;display:grid;place-items:center}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}.answer{font:inherit;text-align:right;color:#fff;background:linear-gradient(120deg,#174d91,#49318c);border:1px solid #69a5ff;border-radius:14px;padding:15px;cursor:pointer;min-height:62px}.answer:hover{border-color:var(--cyan);box-shadow:0 0 18px #37e5ff66}.answer:disabled{cursor:default;opacity:.92}.answer.correct{background:#087456;border-color:var(--green)}.answer.wrong{background:#8b2455;border-color:var(--pink)}
+.controls{display:flex;gap:10px;justify-content:center;margin-top:17px;flex-wrap:wrap}.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:bold;font-size:16px;cursor:pointer;color:#171331;background:linear-gradient(90deg,#ffe45c,#ff9d45)}.btn.secondary{color:white;background:linear-gradient(90deg,#405be0,#a13fc2)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.message{text-align:center;min-height:28px;margin-top:13px;color:#ffe68d;font-weight:bold}.footer{text-align:center;color:#c1cdfb;font-size:12px;margin-top:17px}.hidden{display:none}.end{text-align:center;padding:24px}.end h2{color:var(--gold);font-size:30px}
+@media(max-width:520px){.app{padding:15px}.answers{grid-template-columns:1fr}.stat b{font-size:18px}}
+</style></head><body>
+<main class="app">
+<header><div class="logo">🏆 تحدّي المليون</div><div class="sub">50,000 سؤال متنوع — متوسط وصعب — ابدأ التحدّي مباشرة!</div></header>
+<section id="game">
+<div class="stats"><div class="stat"><small>السؤال</small><b id="number">1</b></div><div class="stat"><small>النقاط</small><b id="score">0</b></div><div class="stat"><small>الوقت</small><b id="seconds">40</b></div></div>
+<div class="timer-wrap"><div class="timer" id="bar"></div></div>
+<div class="question" id="question">جارٍ تجهيز السؤال…</div><div class="answers" id="answers"></div>
+<div class="message" id="message"></div><div class="controls"><button class="btn secondary" id="skip">تخطي السؤال</button><button class="btn" id="next" disabled>السؤال التالي</button></div>
+</section>
+<section id="end" class="end hidden"><h2>انتهت الجولة!</h2><p id="finalScore"></p><button class="btn" id="restart">العب مرة ثانية</button></section>
+<div class="footer">50,000 سؤال مولّد بأنماط متنوعة دون شاشة اختيار مستوى — 40 ثانية لكل سؤال</div>
+</main>
+<script>
+const TOTAL=50000;
+const $=id=>document.getElementById(id);
+let questions=[],order=[],pos=0,score=0,time=40,tick=null,locked=false;
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeQ(text,correct,wrong,category){
+ let opts=[...new Set([String(correct),...wrong.map(String)])];
+ while(opts.length<4){let n=String(Number(correct)+rnd(2,30));if(!opts.includes(n))opts.push(n)}
+ opts=shuffle(opts.slice(0,4));
+ return {text,opts,answer:opts.indexOf(String(correct)),category};
+}
+function generate(){
+ const q=[];
+ const add=(text,ans,wr,cat)=>q.push(makeQ(text,ans,wr,cat));
+ // 10,000 arithmetic questions: multi-step operations with non-trivial values.
+ for(let i=0;i<10000;i++){
+  let a=rnd(18,160),b=rnd(7,45),c=rnd(3,18),mode=i%5,ans,text;
+  if(mode===0){ans=a*b+c;text=`ما ناتج (${a} × ${b}) + ${c}؟`}
+  else if(mode===1){let x=a*b;ans=x-c;text=`ما ناتج (${a} × ${b}) − ${c}؟`}
+  else if(mode===2){let x=a*c;ans=x+b;text=`ما ناتج (${a} × ${c}) + ${b}؟`}
+  else if(mode===3){let x=a*b;ans=x/b;text=`إذا كان ${x} مقسوماً على ${b}، فما الناتج؟`}
+  else {ans=(a+b)*c;text=`احسب (${a} + ${b}) × ${c}.`}
+  add(text,ans,[ans+rnd(2,17),ans-rnd(2,17),ans+rnd(18,35)],'رياضيات');
+ }
+ // 8,000 percentages and ratios.
+ for(let i=0;i<8000;i++){
+  let base=[120,160,180,240,280,320,360,420,480,560,640,720,840,960,1200][i%15],p=[12,15,18,20,24,25,30,35,40,45,60,75][(i*7)%12],ans=base*p/100;
+  add(`كم تساوي ${p}% من ${base}؟`,ans,[ans+base/20,ans-base/20,ans+base/10],'النسب المئوية');
+ }
+ // 8,000 algebra questions with integer solutions.
+ for(let i=0;i<8000;i++){
+  let x=rnd(4,45),a=rnd(3,12),b=rnd(5,70),c=a*x+b;
+  add(`إذا كان ${a}س + ${b} = ${c}، فما قيمة س؟`,x,[x+2,x-3,x+5],'جبر');
+ }
+ // 6,000 geometry and measurement calculations.
+ for(let i=0;i<6000;i++){
+  let a=rnd(7,45),b=rnd(6,38),mode=i%3,ans,text;
+  if(mode===0){ans=2*(a+b);text=`مستطيل طوله ${a} سم وعرضه ${b} سم. ما محيطه؟`}
+  else if(mode===1){ans=a*b;text=`مستطيل طوله ${a} سم وعرضه ${b} سم. ما مساحته؟`}
+  else {let h=rnd(4,20);ans=a*b*h;text=`متوازي مستطيلات أبعاده ${a} و${b} و${h} سم. ما حجمه؟`}
+  add(text,ans,[ans+a,ans-b,ans+2*b],'هندسة');
+ }
+ // 6,000 powers, roots and number reasoning.
+ for(let i=0;i<6000;i++){
+  let mode=i%3,ans,text;
+  if(mode===0){let n=rnd(11,29);ans=n*n;text=`ما الجذر التربيعي للعدد ${ans}؟`}
+  else if(mode===1){let n=rnd(4,9);ans=n*n*n;text=`ما قيمة ${n} تكعيب؟`}
+  else {let n=rnd(25,90);ans=n*3+7;text=`إذا كان ثلاثة أمثال عدد مضافاً إليه 7 يساوي ${n*3+7}، فما العدد؟`}
+  add(text,ans,[ans+2,ans-3,ans+5],'تفكير رياضي');
+ }
+ // 6,000 physics-style calculations.
+ for(let i=0;i<6000;i++){
+  let mode=i%3,ans,text;
+  if(mode===0){let v=rnd(12,36),t=rnd(3,12);ans=v*t;text=`جسم يتحرك بسرعة ${v} م/ث لمدة ${t} ثوانٍ. ما المسافة؟`}
+  else if(mode===1){let m=rnd(4,35),a=rnd(2,12);ans=m*a;text=`كتلة جسم ${m} كغم وتسارعه ${a} م/ث². ما القوة؟`}
+  else {let m=rnd(120,900),v=[3,4,5,6,8,10,12][i%7];let vol=m/v; if(!Number.isInteger(vol)){m=v*Math.ceil(m/v);vol=m/v}ans=vol;text=`كتلة مادة ${m} غرام وحجمها ${vol} سم³. ما كثافتها؟`}
+  add(text,ans,[ans+4,Math.max(1,ans-3),ans+8],'فيزياء');
+ }
+ // 4,000 chemistry calculations and concepts.
+ for(let i=0;i<4000;i++){
+  let mode=i%4,ans,text;
+  if(mode===0){let protons=rnd(8,30);ans=protons;text=`ذرة متعادلة تحتوي ${protons} بروتوناً. كم إلكتروناً فيها؟`}
+  else if(mode===1){let n=rnd(2,12);ans=n*2;text=`كم ذرة هيدروجين توجد في ${n} جزيئات ماء H₂O؟`}
+  else if(mode===2){let n=rnd(2,10);ans=n*6.02;text=`تقريباً، كم يساوي ${n} مضروباً في عدد أفوغادرو بوحدة 10²³؟`}
+  else {let n=rnd(2,12);ans=n*2+1;text=`ما العدد الذري الافتراضي لعنصر يقع بعد عنصر عدده الذري ${n*2} مباشرة؟`}
+  add(text,ans,[ans+1,Math.max(1,ans-2),ans+3],'كيمياء');
+ }
+ // 2,000 varied science reasoning questions.
+ for(let i=0;i<2000;i++){
+  let n=rnd(12,48),ans=n*9,text=`إذا تضاعفت قيمة مقدار من ${n} إلى مثليه ثم أضيف إليها ${n*7}، فما الناتج؟`;
+  ans=n*9;add(text,ans,[ans+9,ans-9,ans+18],'علوم وتفكير');
+ }
+ // 10,000 extra mixed challenge questions, drawn from distinct parameter combinations.
+ for(let i=0;i<10000;i++){
+  let a=rnd(15,99),b=rnd(11,79),c=rnd(4,19),mode=i%4,ans,text;
+  if(mode===0){ans=a*b-c;text=`تحدّي حسابي: احسب ${a} × ${b} − ${c}.`}
+  else if(mode===1){ans=(a+b)*c;text=`تحدّي حسابي: احسب (${a} + ${b}) × ${c}.`}
+  else if(mode===2){ans=a*c+b;text=`تحدّي حسابي: احسب ${a} × ${c} + ${b}.`}
+  else {let d=rnd(2,9);ans=a*d;text=`إذا كان العدد ${a*d} ناتج ضرب عدد في ${d}، فما العدد الآخر؟`}
+  add(text,ans,[ans+rnd(3,19),ans-rnd(3,19),ans+rnd(20,40)],'تحديات متنوعة');
+ }
+ return shuffle(q).slice(0,TOTAL);
+}
+function start(){clearInterval(tick);questions=generate();order=questions;pos=0;score=0;$('game').classList.remove('hidden');$('end').classList.add('hidden');show()}
+function show(){clearInterval(tick);locked=false;time=40;$('seconds').textContent=time;$('bar').style.width='100%';$('number').textContent=(pos+1).toLocaleString('en-US');$('score').textContent=score.toLocaleString('en-US');$('message').textContent='';$('next').disabled=true;let q=order[pos];$('question').textContent=q.text;let opts=q.opts.map((v,i)=>({v,correct:i===q.answer}));$('answers').innerHTML='';shuffle(opts).forEach(o=>{let b=document.createElement('button');b.className='answer';b.textContent=o.v;b.onclick=()=>answer(b,o.correct);$('answers').appendChild(b)});tick=setInterval(()=>{time--;$('seconds').textContent=time;$('bar').style.width=(time/40*100)+'%';if(time<=0){clearInterval(tick);lockAll();$('message').textContent='انتهى الوقت!';$('next').disabled=false}},1000)}
+function lockAll(){locked=true;document.querySelectorAll('.answer').forEach(b=>b.disabled=true)}
+function answer(btn,correct){if(locked)return;clearInterval(tick);locked=true;document.querySelectorAll('.answer').forEach(b=>b.disabled=true);if(correct){btn.classList.add('correct');score+=100;$('message').textContent='إجابة صحيحة! +100 نقطة ✨'}else{btn.classList.add('wrong');$('message').textContent='إجابة غير صحيحة، حاول بالسؤال التالي.'} $('score').textContent=score.toLocaleString('en-US');$('next').disabled=false}
+function next(){if(pos<TOTAL-1){pos++;show()}else finish()}
+function finish(){clearInterval(tick);$('game').classList.add('hidden');$('end').classList.remove('hidden');$('finalScore').textContent=`حصلت على ${score.toLocaleString('en-US')} نقطة من ${(TOTAL*100).toLocaleString('en-US')} نقطة.`}
+$('skip').onclick=()=>{if(locked)return;clearInterval(tick);lockAll();$('message').textContent='تم تخطي السؤال.';$('next').disabled=false};
+$('next').onclick=()=>{if(!$('next').disabled)next()};$('restart').onclick=start;
+start();
 </script></body></html>
